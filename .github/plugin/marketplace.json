@@ -1,0 +1,17 @@
+{
+  "name": "copilot-migrate-marketplace",
+  "owner": {
+    "name": "ChetMacArthur"
+  },
+  "metadata": {
+    "description": "Tools for moving Claude Code workflows to GitHub Copilot."
+  },
+  "plugins": [
+    {
+      "name": "copilot-migrate",
+      "description": "Audit and safely migrate Claude Code customizations to GitHub Copilot.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

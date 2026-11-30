@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "copilot-migrate",
+  "description": "Audit and safely migrate Claude Code customizations to GitHub Copilot.",
+  "version": "0.1.0",
+  "author": {"name": "ChetMacArthur"},
+  "license": "MIT",
+  "repository": "https://github.com/ChetMacArthur/copilot-migrate",
+  "keywords": ["copilot", "claude-code", "migration"]
+}
