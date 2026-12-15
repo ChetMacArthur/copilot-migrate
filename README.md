@@ -22,6 +22,7 @@ not a security sandbox.
 
 See [compatibility and limits](docs/compatibility.md) for precise scope and
 [rollout guidance](docs/rollout.md) for teams.
+Repository updates use [guarded maintenance publishing and weekly change issues](docs/maintenance.md).
 
 ## Prerequisites
 
