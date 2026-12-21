@@ -12,7 +12,7 @@ relevant project roots and inspect additional locations yourself.
 
 | Source | Scanner treatment | What to verify |
 | --- | --- | --- |
-| Root `CLAUDE.md` and `.claude/CLAUDE.md` | Reports reuse; does not copy. Copilot CLI documents both locations. | IDE, cloud, nested-directory, and instruction precedence behavior. |
+| Root `AGENTS.md`, `CLAUDE.md`, and `.claude/CLAUDE.md` | Reports reuse; does not copy. Copilot CLI documents all three locations. | IDE, cloud, nested-directory, and instruction precedence behavior. |
 | Root `CLAUDE.local.md` | Reports manual review; never copies. | Keep project-local personal information out of commits. |
 | Personal `CLAUDE.md` | Copies only if the destination does not exist and no `@` import is detected. | Conflicts, client scope, and imported files. |
 | Project `.claude/skills/<name>/SKILL.md` | Reports reuse; does not copy. | Frontmatter, referenced scripts, tools, dependencies, and target-client discovery. |
@@ -25,6 +25,11 @@ relevant project roots and inspect additional locations yourself.
 | Hooks and permission rules | Reports selected settings. Never copies or enables them. | Event payloads, duplication, approvals, managed policy, and actual enforcement. |
 | Rules, output styles, workflows, agent memory, installed plugins | Reports selected locations for manual review; does not translate or execute them. | Client support, scope, safety, and whether the content may be shared. |
 | Claude history and auto-memory | No import. | Manually transfer only approved, relevant context. |
+
+Claude Code 2.1.353 made skills from MCP servers generally available
+([release, December 18, 2026](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)).
+This scanner does not connect to MCP servers or enumerate their provided
+skills, so those skills are outside its inventory.
 
 Personal MCP conversion preserves existing entries and defaults newly copied
 entries without a tool list to `tools: ["*"]`. That can expose all available
