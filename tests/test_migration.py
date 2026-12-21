@@ -62,6 +62,7 @@ class MigrationTest(unittest.TestCase):
         return directory
 
     def test_audit_reports_reuse_and_manual_checks_without_secrets_or_writes(self):
+        self.write(self.repo / "AGENTS.md", "Shared project instructions\n")
         self.write(self.repo / "CLAUDE.md", "Project instructions\n")
         self.write(self.repo / ".claude" / "skills" / "demo" / "SKILL.md", "Demo\n")
         self.write_json(self.repo / ".mcp.json", {"mcpServers": {"demo": {"command": "server"}}})
@@ -79,10 +80,20 @@ class MigrationTest(unittest.TestCase):
         self.assertNotIn("TEST_SECRET_NOT_FOR_OUTPUT", result.stdout + result.stderr)
         self.assertNotIn("secret marker", result.stdout + result.stderr)
         report = json.loads(result.stdout)
+        self.assertTrue(any(f["artifact"] == "./AGENTS.md" and f["status"] == "reuse" for f in report["findings"]))
         self.assertTrue(any(f["artifact"] == "./CLAUDE.md" and f["status"] == "reuse" for f in report["findings"]))
         self.assertTrue(any("permissions" in f["artifact"] and f["status"] == "manual" for f in report["findings"]))
         self.assertTrue(any("personal MCP" in f["artifact"] for f in report["findings"]))
         self.assertFalse((self.home / ".copilot").exists())
+
+    def test_audit_does_not_follow_symlinked_root_agents_file(self):
+        private_file = self.write(self.home / "private-agents.md", "SYNTHETIC_PRIVATE_VALUE\n")
+        (self.repo / "AGENTS.md").symlink_to(private_file)
+        result = self.run_cli("audit", "--scope", "project")
+        self.assertEqual(result.returncode, 2)
+        report = json.loads(result.stdout)
+        self.assertTrue(any("symbolic link" in warning for warning in report["warnings"]))
+        self.assertNotIn("SYNTHETIC_PRIVATE_VALUE", json.dumps(report))
 
     def test_project_scope_never_parses_personal_configuration(self):
         self.write(self.home / ".claude.json", "{ not JSON: TEST_SECRET_NOT_FOR_OUTPUT")

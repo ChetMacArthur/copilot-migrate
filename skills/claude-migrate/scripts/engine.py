@@ -311,7 +311,11 @@ def audit(context: Context) -> Dict[str, Any]:
     warnings: List[str] = []
 
     if context.project_enabled:
-        for path in (context.repo / "CLAUDE.md", context.repo / ".claude" / "CLAUDE.md"):
+        for path in (
+            context.repo / "AGENTS.md",
+            context.repo / "CLAUDE.md",
+            context.repo / ".claude" / "CLAUDE.md",
+        ):
             if not _safe_source_path(path, context.repo):
                 message = "A project instruction location is reached through a symbolic link; review it manually."
                 if message not in warnings:

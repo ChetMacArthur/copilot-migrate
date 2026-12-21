@@ -11,8 +11,9 @@ not a security sandbox.
 
 ## What it can migrate
 
-| Claude Code customization | Treatment |
+| Customization | Treatment |
 | --- | --- |
+| Existing project `AGENTS.md` | Reports reuse as Copilot CLI instructions; does not copy. |
 | Project `CLAUDE.md` and `.claude/skills/` | Reuse where supported; no duplicate is created. |
 | Personal `~/.claude/CLAUDE.md` | Propose a new `~/.copilot/copilot-instructions.md`, unless one exists or the source uses imports. |
 | Personal `~/.claude/skills/` | Propose links under `~/.copilot/skills/`; both clients then use the same source files. |
