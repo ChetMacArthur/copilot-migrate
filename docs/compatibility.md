@@ -26,6 +26,10 @@ relevant project roots and inspect additional locations yourself.
 | Rules, output styles, workflows, agent memory, installed plugins | Reports selected locations for manual review; does not translate or execute them. | Client support, scope, safety, and whether the content may be shared. |
 | Claude history and auto-memory | No import. | Manually transfer only approved, relevant context. |
 
+Although Copilot CLI searches standard repository-relative locations, the
+audit checks only root `AGENTS.md` and `CLAUDE.md` plus `.claude/CLAUDE.md`;
+it does not enumerate nested instruction files.
+
 Claude Code 2.1.353 made skills from MCP servers generally available
 ([release, December 18, 2026](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)).
 This scanner does not connect to MCP servers or enumerate their provided
