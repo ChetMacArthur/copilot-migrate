@@ -89,7 +89,9 @@ class MigrationTest(unittest.TestCase):
     def test_audit_does_not_follow_symlinked_root_agents_file(self):
         private_file = self.write(self.home / "private-agents.md", "SYNTHETIC_PRIVATE_VALUE\n")
         (self.repo / "AGENTS.md").symlink_to(private_file)
-        report = self.json_cli("audit", "--scope", "project")
+        result = self.run_cli("audit", "--scope", "project")
+        self.assertEqual(result.returncode, 2)
+        report = json.loads(result.stdout)
         self.assertTrue(any("symbolic link" in warning for warning in report["warnings"]))
         self.assertNotIn("SYNTHETIC_PRIVATE_VALUE", json.dumps(report))
 
