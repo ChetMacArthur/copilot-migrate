@@ -95,6 +95,25 @@ class MigrationTest(unittest.TestCase):
         self.assertTrue(any("symbolic link" in warning for warning in report["warnings"]))
         self.assertNotIn("SYNTHETIC_PRIVATE_VALUE", json.dumps(report))
 
+    def test_audit_reports_existing_copilot_skill_locations_as_reusable(self):
+        self.write(self.repo / ".github" / "skills" / "github-skill" / "SKILL.md", "GitHub skill\n")
+        self.write(self.repo / ".agents" / "skills" / "agents-skill" / "SKILL.md", "Agents skill\n")
+        report = self.json_cli("audit", "--scope", "project")
+        findings = {item["artifact"]: item for item in report["findings"]}
+        for location in (".github/skills", ".agents/skills"):
+            self.assertEqual(findings[location]["status"], "reuse")
+            self.assertEqual(findings[location]["count"], 1)
+
+    def test_audit_does_not_follow_symlinked_project_skill_directories(self):
+        private_skill = self.write(self.home / "private-skill" / "SKILL.md", "SYNTHETIC_PRIVATE_SKILL\n")
+        (self.repo / ".agents").mkdir()
+        (self.repo / ".agents" / "skills").symlink_to(private_skill.parent, target_is_directory=True)
+        result = self.run_cli("audit", "--scope", "project")
+        self.assertEqual(result.returncode, 2)
+        report = json.loads(result.stdout)
+        self.assertTrue(any("symbolic link" in warning for warning in report["warnings"]))
+        self.assertNotIn("SYNTHETIC_PRIVATE_SKILL", json.dumps(report))
+
     def test_project_scope_never_parses_personal_configuration(self):
         self.write(self.home / ".claude.json", "{ not JSON: TEST_SECRET_NOT_FOR_OUTPUT")
         self.write(self.repo / "CLAUDE.md", "Project instructions\n")

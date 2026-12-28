@@ -15,6 +15,7 @@ not a security sandbox.
 | --- | --- |
 | Existing project `AGENTS.md` | Reports reuse as Copilot CLI instructions; does not copy. |
 | Project `CLAUDE.md` and `.claude/skills/` | Reuse where supported; no duplicate is created. |
+| Project `.github/skills/` and `.agents/skills/` | Reports existing skills as reusable for Copilot CLI; does not copy. Verify the selected IDE harness. |
 | Personal `~/.claude/CLAUDE.md` | Propose a new `~/.copilot/copilot-instructions.md`, unless one exists or the source uses imports. |
 | Personal `~/.claude/skills/` | Propose links under `~/.copilot/skills/`; both clients then use the same source files. |
 | Simple commands and agents | Optionally propose Copilot skills and agents. Complex syntax and agent restrictions require manual migration. Converted skills can be loaded automatically. |
