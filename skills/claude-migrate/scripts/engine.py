@@ -353,6 +353,15 @@ def audit(context: Context) -> Dict[str, Any]:
         for name, count, status, guidance in counts:
             if count:
                 findings.append(Finding("project", ".claude/" + name, count, status, guidance))
+        for directory in (".github", ".agents"):
+            skill_path = context.repo / directory / "skills"
+            count = len(_skill_directories(skill_path, context.repo, warnings))
+            if count:
+                findings.append(Finding(
+                    "project", directory + "/skills", count, "reuse",
+                    "Copilot CLI supports project skills here; verify the selected IDE harness, skill frontmatter, "
+                    "and referenced resources.",
+                ))
         for path in (context.repo / ".mcp.json", context.repo / ".github" / "mcp.json"):
             if not _safe_source_path(path, context.repo):
                 warnings.append("A project MCP location is reached through a symbolic link; review it manually.")

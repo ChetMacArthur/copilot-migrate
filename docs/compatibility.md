@@ -15,7 +15,9 @@ relevant project roots and inspect additional locations yourself.
 | Root `AGENTS.md`, `CLAUDE.md`, and `.claude/CLAUDE.md` | Reports reuse; does not copy. Copilot CLI documents all three locations. | IDE, cloud, nested-directory, and instruction precedence behavior. |
 | Root `CLAUDE.local.md` | Reports manual review; never copies. | Keep project-local personal information out of commits. |
 | Personal `CLAUDE.md` | Copies only if the destination does not exist and no `@` import is detected. | Conflicts, client scope, and imported files. |
-| Project `.claude/skills/<name>/SKILL.md` | Reports reuse; does not copy. | Frontmatter, referenced scripts, tools, dependencies, and target-client discovery. |
+| Project `.claude/skills/<name>/SKILL.md` | Reports Copilot CLI reuse; does not copy. | VS Code discovery depends on the selected harness; check frontmatter, referenced resources, tools, and runtime behavior. |
+| Project `.github/skills/<name>/SKILL.md` | Reports reuse; does not copy. Copilot CLI and the VS Code Copilot harness support this location. | Frontmatter, referenced resources, tools, and runtime behavior. |
+| Project `.agents/skills/<name>/SKILL.md` | Reports Copilot CLI reuse; does not copy. | Do not assume the VS Code Copilot harness discovers this location; confirm the selected harness and skill requirements. |
 | Personal `.claude/skills/<name>` | Proposes a symlink to the original directory. | Name conflicts, filesystem support, access rights, and changes made later to the shared source. |
 | Project or personal commands | Converts only top-level plain Markdown without frontmatter, imports, argument variables, or shell preprocessing. | Converted skill names begin with `migrated-`. They ask for explicit invocation but can be loaded automatically. Compare behavior manually. |
 | Project or personal agents | Converts only top-level agents with simple `name` and `description` frontmatter. | Test agent selection and behavior. Agents with model, tool, permission, or other fields are skipped. |
